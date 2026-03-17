@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — WebCrawler</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-brand">WebCrawler</div>
+    <div class="nav-links">
+      <a href="login.html" class="btn btn1">Login</a>
+    </div>
+  </nav>
+
+  <main class="auth-wrapper">
+    <div class="auth-panel" role="main">
+
+      <div class="auth-header">
+<!--        <p class="eyebrow">Get started</p>-->
+        <h1>Create<br/><span>account</span></h1>
+      </div>
+
+      <!-- Alert box -->
+      <div id="alertBox" class="alert" role="alert" aria-live="polite"></div>
+
+      <form id="signupForm" novalidate autocomplete="off">
+
+        <div class="form-group">
+          <label class="form-label" for="name">Full name</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            class="form-input"
+            placeholder="Name"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            class="form-input"
+            placeholder="Email"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            class="form-input"
+            placeholder="password"
+            autocomplete="new-password"
+            required
+            minlength="8"
+          />
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-primary">
+          <span id="btnLabel">Create account</span>
+          <span id="btnSpinner" class="btn-spinner hidden" aria-hidden="true"></span>
+        </button>
+
+      </form>
+
+      <p class="auth-footer">
+        Already have an account?
+        <a href="login.html">Sign in</a>
+      </p>
+
+    </div>
+  </main>
+
+  <script src="/js/auth.js"></script>
+  <script>
+    (function () {
+      // If already logged in, skip to products
+      if (isAuthenticated()) {
+        window.location.href = 'products.html';
+        return;
+      }
+
+      const form       = document.getElementById('signupForm');
+      const alertBox   = document.getElementById('alertBox');
+      const submitBtn  = document.getElementById('submitBtn');
+      const btnLabel   = document.getElementById('btnLabel');
+      const btnSpinner = document.getElementById('btnSpinner');
+
+      function showAlert(message, type = 'error') {
+        alertBox.textContent = message;
+        alertBox.className   = `alert alert-${type} show`;
+      }
+
+      function setLoading(loading) {
+        submitBtn.disabled = loading;
+        btnLabel.textContent = loading ? 'Creating account…' : 'Create account';
+        btnSpinner.classList.toggle('hidden', !loading);
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        alertBox.className = 'alert';
+
+        const name     = document.getElementById('name').value.trim();
+        const email    = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+
+        // Client-side validation
+        if (!name)              return showAlert('Please enter your full name.');
+        if (!email)             return showAlert('Please enter your email address.');
+        if (password.length < 8) return showAlert('Password must be at least 8 characters.');
+
+        setLoading(true);
+        const { ok, error } = await signup({ name, email, password });
+        setLoading(false);
+
+        if (ok) {
+          showAlert('Account created! Redirecting to login…', 'success');
+          setTimeout(() => { window.location.href = 'login.html'; }, 1200);
+        } else {
+          showAlert(error || 'Signup failed. Please try again.');
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

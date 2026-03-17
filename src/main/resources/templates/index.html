@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1></h1>
+<table>
+    <thead>
+    <tr>
+    <th>Name</th>
+    <th>Price</th>
+    <th>Vendor</th>
+    <th>Rating</th>
+    <th>Location</th>
+    <th>Crawled At</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="product: ${products}">
+        <td th:text="${product.productName}"></td>
+        <td th:text="${product.productPrice}"></td>
+        <td th:text="${product.vendorName}"></td>
+        <td th:text="${product.productRating}"></td>
+        <td th:text="${product.location}"></td>
+        <td th:text="${product.crawledAt}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

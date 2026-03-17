@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — WebCrawler</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<script>
+  requireAuth();
+</script>
+  <div class="scanlines" aria-hidden="true"></div>
+
+<!--nav-->
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-brand">WebCrawler</div>
+    <div class="nav-links">
+<!--      <a href="/products.html" class="active">Products</a>-->
+      <button id="logoutBtn" class="btn btn-ghost" style="padding:0.45rem 1rem;">Logout</button>
+    </div>
+  </nav>
+
+<!--Maim-->
+  <main class="page-container" role="main">
+
+    <header class="page-header">
+      <div class="page-header-left">
+        <h1>All <em>Products</em></h1>
+      </div>
+      <p class="product-count">
+        <span id="productCount">—</span> items found
+      </p>
+    </header>
+
+    <div class="search-bar">
+      <input
+              type="text"
+              id="searchInput"
+              placeholder="Search by name or location..."
+              class="search-input"
+      />
+    </div>
+
+    <section
+      id="productsGrid"
+      class="skeleton-grid"
+      aria-label="Product list"
+      aria-live="polite"
+      aria-busy="true"
+    >
+      <div class="skeleton-card" aria-hidden="true">
+        <div class="skeleton-img"></div>
+        <div class="skeleton-body">
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line" style="width:40%"></div>
+        </div>
+      </div>
+      <div class="skeleton-card" aria-hidden="true">
+        <div class="skeleton-img"></div>
+        <div class="skeleton-body">
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line" style="width:40%"></div>
+        </div>
+      </div>
+      <div class="skeleton-card" aria-hidden="true">
+        <div class="skeleton-img"></div>
+        <div class="skeleton-body">
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line" style="width:40%"></div>
+        </div>
+      </div>
+      <div class="skeleton-card" aria-hidden="true">
+        <div class="skeleton-img"></div>
+        <div class="skeleton-body">
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line" style="width:40%"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/products.js"></script>
+
+</body>
+</html>
