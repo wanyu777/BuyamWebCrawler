@@ -36,7 +36,7 @@ public class UserServiceImplement implements UserService {
     public String login(String email, String password) {
         Optional<User> userOptional = userRepository.findByEmail(email);
         if(userOptional.isEmpty()){
-            return "User not found";
+            throw new RuntimeException("Invalid email or password");
         }
 
 

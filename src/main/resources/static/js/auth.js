@@ -55,7 +55,7 @@ async function apiFetch(path, options = {}) {
 
   const response = await fetch(url, config);
 
-  if (response.status === 401) {
+  if (response.status === 401 || response.status === 403) {
     clearToken();
     window.location.href = '/login.html';
     throw new Error('Unauthorized — redirecting to login');
@@ -72,11 +72,36 @@ async function signup(payload) {
       headers: buildHeaders(false),
       body: JSON.stringify(payload),
     });
+
     const data = await res.json().catch(() => ({}));
+
+    console.log("Response status:", res.status);
+    console.log("Response status:", res.ok);
+    console.log("Response data:", data);
+    document.getElementById("nameError").innerText = "";
+    document.getElementById("emailError").innerText = "";
+    document.getElementById("passwordError").innerText = "";
+
     if (!res.ok) {
-      return { ok: false, data: null, error: data.message || `Error ${res.status}` };
+
+        if (data.name) {
+          document.getElementById("nameError").innerText = data.name;
+        }
+
+        if (data.email) {
+          document.getElementById("emailError").innerText = data.email;
+        }
+
+        if (data.password) {
+          document.getElementById("passwordError").innerText = data.password;
+        }
+        console.log(ok);
+        console.log(data);
+        console.log(error);
+            return { ok: false, data: null, error: "Invalid Credentials" };
     }
-    return { ok: true, data, error: null };
+    return {ok: true, data, error: null}
+
   } catch (err) {
     return { ok: false, data: null, error: err.message || 'Network error' };
   }
@@ -91,6 +116,8 @@ async function login(payload) {
       body: JSON.stringify(payload),
     });
     const data = await res.json().catch(() => ({}));
+    console.log("Login response:", res.status, data);
+    console.log("Login response:", res.ok);
     if (!res.ok) {
       return { ok: false, token: null, error: data.message || `Error ${res.status}` };
     }
